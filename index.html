@@ -1,0 +1,20 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tijdwinst berekenen</title>
+<style>body{margin:6vh auto;padding:0 6%;max-width:660px;color:#0b2440;background:#f2f6f9;font:17px/1.5 system-ui}label{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0}input{width:26%;padding:12px;border:1px solid #88abc9;border-radius:8px;font:inherit}output{display:block;background:#071a2b;color:white;padding:22px;border-radius:14px;font-size:21px}small{color:#185db4}</style>
+<small>YS DESIGN &nbsp; / &nbsp; WERKPROCESSEN</small><h1>Hoeveel tijd win je per maand?</h1>
+<p>Meet één terugkerende taak. De ingevulde waarden zijn een voorbeeld. Je gegevens blijven in deze browser.</p>
+<form id="tool">
+<label>Aantal taken per maand<input required type="number" min="0" value="60"></label>
+<label>Minuten per taak vóór automatisering<input required type="number" min="0" step="any" value="12"></label>
+<label>Minuten per taak erna, inclusief controle<input required type="number" min="0" step="any" value="4"></label>
+<label>Beheer en herstelwerk per maand in minuten<input required type="number" min="0" step="any" value="60"></label>
+<output aria-live="polite"></output></form>
+<p>Vermenigvuldig het aantal taken met de bespaarde minuten per taak en trek de beheertijd af. Eénmalige inrichting valt buiten deze berekening. Vrijgekomen uren leveren pas extra omzet op als je ze daarvoor kunt inzetten.</p>
+<script>
+const form=document.querySelector('form'),result=document.querySelector('output');
+function update(){
+const [n,b,a,m]=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber);
+const minutes=n*(b-a)-m;
+result.textContent=!form.checkValidity()||!Number.isFinite(minutes)?'Vul vier geldige, niet-negatieve getallen in.':minutes===0?'Geen verschil in tijd.':(Math.abs(minutes)/60).toLocaleString('nl-BE',{maximumFractionDigits:2})+' uur '+(minutes>0?'bespaard':'extra nodig')+' per maand ('+Math.abs(minutes).toLocaleString('nl-BE')+' minuten).';
+}
+form.oninput=update;form.onsubmit=e=>e.preventDefault();update();
+</script></html>
